@@ -12,27 +12,25 @@ A data science course project in Python that explores US census data, predicts w
 
 ## Results
 
-**Predicting income (decision trees, 6,503 test records)**
+**Predicting income (decision trees, 6,508 test records)**
 
 | Model | Accuracy | Recall for >$50K |
 | --- | --- | --- |
-| Always guess ≤$50K | 75.4% | 0% |
-| No depth limit | 81.2% | 62.6% |
-| Depth 7 (highest accuracy) | 85.7% | 53.7% |
-| Depth 9 | 85.4% | 63.2% |
+| Always guess ≤$50K | 75.1% | 0% |
+| No depth limit | 81.5% | 63.2% |
+| Depth 8 (highest accuracy) | 86.1% | 57.3% |
+| Depth 9 | 86.0% | 67.7% |
 
-Limiting tree depth improved accuracy over the unrestricted tree. Depth 7 was the most accurate, but depth 9 found more of the higher earners for almost the same accuracy.
+Limiting tree depth improved accuracy over the unrestricted tree. Depth 8 was the most accurate, but depth 9 found more of the higher earners for almost the same accuracy.
 
 **Predicting weekly hours (linear regression)**
 
-R² rose from 0.054 with age and sex to 0.129 with 11 features, with an RMSE of about 11.9 hours. These features explain little of the variation in working hours.
+R² rose from 0.005 with age alone to 0.128 with 11 features, with a final RMSE of about 11.8 hours. These features explain little of the variation in working hours.
 
 ## Limitations
 
 - Tree depths were compared on the test set, so the best score may be slightly optimistic. Cross-validation would be a better way to choose.
 - Categories such as marital status were encoded as arbitrary integers. One-hot encoding would suit linear regression better.
-- In the tree diagrams, the two income class labels are swapped and the feature names are wrong. The reported metrics are not affected.
-- The regression cells were saved without output, and one shows an error from being run out of order. They work when the notebook is run from the top. The age-only evaluation uses predictions from the wrong model, so it is left out above.
 
 ## Run it
 
